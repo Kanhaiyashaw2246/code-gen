@@ -1,0 +1,61 @@
+/* App.css */
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Default Dark Theme (Your existing colors) */
+:root {
+  --primary-bg: #09090B; /* Deep Black/Very Dark Gray */
+  --secondary-bg: #141319; /* Slightly Lighter Dark Gray */
+  --tertiary-bg: #17171C; /* Another Dark Gray */
+  --primary-text: #ffffff; /* White text for dark mode */
+  --secondary-text: #d1d5db; /* Gray-300 for secondary text */
+  --border-color: #1f2937; /* Gray-800 border */
+}
+
+/* Light Theme Overrides */
+:root.light-theme {
+  --primary-bg: #f5f5f5; /* Light Gray/Off-White */
+  --secondary-bg: #ffffff; /* Pure White */
+  --tertiary-bg: #e5e7eb; /* Gray-200 */
+  --primary-text: #1f2937; /* Dark Gray text for light mode */
+  --secondary-text: #4b5563; /* Gray-600 for secondary text */
+  --border-color: #d1d5db; /* Gray-300 border */
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  /* Use the variables we defined */
+  background-color: var(--primary-bg);
+  color: var(--primary-text); /* Now uses primary-text variable */
+}
+
+html {
+  overflow-x: hidden;
+}
+
+/* Special text (sp-text) remains gradient and transparent */
+.sp-text {
+  background: conic-gradient(at top, #c084fc, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Icon styling adjustments for light mode */
+.icon {
+  padding: 15px;
+  font-size: 20px;
+  /* Use the new border and background variables */
+  border: 1px solid var(--border-color);
+  background-color: var(--secondary-bg); 
+  cursor: pointer;
+}
+
+/* Existing gray text/backgrounds in your components will need to be updated to use CSS variables or Tailwind's responsive dark: utility */
